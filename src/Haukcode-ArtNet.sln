@@ -24,6 +24,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		..\Directory.Packages.props = ..\Directory.Packages.props
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Haukcode.Rdm", "Haukcode.Rdm\Haukcode.Rdm.csproj", "{5BBE0DCB-3942-4419-86F7-EC37326D8540}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Haukcode.Rdm.Tests", "Haukcode.Rdm.Tests\Haukcode.Rdm.Tests.csproj", "{5F17BF32-D249-477B-8E89-4AE4BC688534}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -62,6 +66,14 @@ Global
 		{24E152C2-F1D0-403B-84C5-9C61F891F736}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{24E152C2-F1D0-403B-84C5-9C61F891F736}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{24E152C2-F1D0-403B-84C5-9C61F891F736}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BBE0DCB-3942-4419-86F7-EC37326D8540}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BBE0DCB-3942-4419-86F7-EC37326D8540}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BBE0DCB-3942-4419-86F7-EC37326D8540}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BBE0DCB-3942-4419-86F7-EC37326D8540}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F17BF32-D249-477B-8E89-4AE4BC688534}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F17BF32-D249-477B-8E89-4AE4BC688534}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F17BF32-D249-477B-8E89-4AE4BC688534}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F17BF32-D249-477B-8E89-4AE4BC688534}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

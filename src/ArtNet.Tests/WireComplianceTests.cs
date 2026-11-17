@@ -3,11 +3,11 @@ using System.Net.Sockets;
 using System.Threading.Channels;
 
 using Haukcode.ArtNet.Packets;
-using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.IO;
-using Haukcode.ArtNet.Rdm.Packets.Control;
-using Haukcode.ArtNet.Rdm.Packets.Discovery;
-using Haukcode.ArtNet.Rdm.Packets.Product;
+using Haukcode.Rdm;
+using Haukcode.Rdm.IO;
+using Haukcode.Rdm.Packets.Control;
+using Haukcode.Rdm.Packets.Discovery;
+using Haukcode.Rdm.Packets.Product;
 
 namespace Haukcode.ArtNet.Tests;
 

@@ -29,9 +29,11 @@ Checked against the published documents: every packet Art-Net 4 (rev 1.4dp) defi
 dotnet add package Haukcode.ArtNet
 ```
 
-For RDM support:
+RDM over Art-Net (`ArtNetRdmClient`) is included. It builds on
+[Haukcode.Rdm](https://www.nuget.org/packages/Haukcode.Rdm), the transport-independent RDM
+library, which you can also use on its own (for example with a USB DMX interface):
 ```bash
-dotnet add package Haukcode.ArtNet.Rdm
+dotnet add package Haukcode.Rdm
 ```
 
 ### Basic Usage

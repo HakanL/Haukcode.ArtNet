@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Haukcode.Rdm</RootNamespace>
+    <AssemblyName>Haukcode.Rdm</AssemblyName>
+    <PackageId>Haukcode.Rdm</PackageId>
+    <Authors>Hakan Lindestaf</Authors>
+    <Product>Haukcode RDM Library</Product>
+    <Description>Transport-independent ANSI E1.20 RDM library for .NET (.NET8+): packet building and parsing for the E1.20, E1.37 and E1.33 PIDs, a controller with GET/SET, ACK_TIMER and ACK_OVERFLOW handling, and binary-search discovery, over any transport that can send an RDM packet and return the reply.</Description>
+    <PackageProjectUrl>https://github.com/HakanL/Haukcode.ArtNet</PackageProjectUrl>
+    <Copyright>(C) Copyright 2024 Hakan Lindestaf</Copyright>
+    <RepositoryUrl>https://github.com/HakanL/Haukcode.ArtNet</RepositoryUrl>
+    <RepositoryType>GitHub</RepositoryType>
+    <PackageTags>RDM;DMX;E1.20</PackageTags>
+    <!-- Release notes live in CHANGELOG.md at the repository root -->
+    <PackageReleaseNotes>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../CHANGELOG.md'))</PackageReleaseNotes>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README_RDM.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README_RDM.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

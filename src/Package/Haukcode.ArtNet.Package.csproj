@@ -31,13 +31,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Haukcode.Rdm is its own package; Haukcode.ArtNet depends on it instead of bundling it -->
+    <ProjectReference Include="..\Haukcode.Rdm\Haukcode.Rdm.csproj" />
     <ProjectReference Include="..\ArtNet\Haukcode.ArtNet.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\Rdm\Haukcode.ArtNet.Rdm.csproj" PrivateAssets="All" />
   </ItemGroup>
 
   <Target Name="CopyProjectReferencesToPackage" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" />
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" Condition="'%(Filename)' != 'Haukcode.Rdm'" />
     </ItemGroup>
   </Target>
 

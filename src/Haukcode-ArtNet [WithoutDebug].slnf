@@ -4,6 +4,8 @@
     "projects": [
       "..\\Samples\\Samples.csproj",
       "ArtNet\\Haukcode.ArtNet.csproj",
+      "Haukcode.Rdm.Tests\\Haukcode.Rdm.Tests.csproj",
+      "Haukcode.Rdm\\Haukcode.Rdm.csproj",
       "Package\\Haukcode.ArtNet.Package.csproj",
       "Rdm\\Haukcode.ArtNet.Rdm.csproj"
     ]

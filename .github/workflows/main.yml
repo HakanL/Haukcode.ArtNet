@@ -49,14 +49,24 @@ jobs:
       run: dotnet restore /p:Configuration=Release Rdm/Haukcode.ArtNet.Rdm.csproj
       env:
         DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    - name: Install dependencies Haukcode.Rdm
+      run: dotnet restore /p:Configuration=Release Haukcode.Rdm/Haukcode.Rdm.csproj
+      env:
+        DOTNET_CLI_TELEMETRY_OPTOUT: 1
     - name: Install dependencies Package
       run: dotnet restore /p:Configuration=Release Package/Haukcode.ArtNet.Package.csproj
       env:
         DOTNET_CLI_TELEMETRY_OPTOUT: 1
     - name: Build
       run: dotnet build --configuration Release --no-restore /p:Version="${PACKAGE_VERSION}" Package/Haukcode.ArtNet.Package.csproj /p:PackageId=Haukcode.ArtNet
+    - name: Pack Haukcode.Rdm
+      run: dotnet pack --configuration Release --no-restore /p:Version="${PACKAGE_VERSION}" Haukcode.Rdm/Haukcode.Rdm.csproj -o Package/bin/Release
     - name: Test
       run: dotnet test --configuration Release ArtNet.Tests/Haukcode.ArtNet.Tests.csproj
+      env:
+        DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    - name: Test Haukcode.Rdm
+      run: dotnet test --configuration Release Haukcode.Rdm.Tests/Haukcode.Rdm.Tests.csproj
       env:
         DOTNET_CLI_TELEMETRY_OPTOUT: 1
 

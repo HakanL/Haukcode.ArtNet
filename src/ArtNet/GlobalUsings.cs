@@ -10,3 +10,4 @@ global using Haukcode.Network;
 global using System.Net.Sockets;
 global using System.Runtime.InteropServices;
 global using System.Threading;
+global using Haukcode.Rdm;

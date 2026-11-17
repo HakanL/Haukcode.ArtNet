@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 using Haukcode.ArtNet.Internal;
 using Haukcode.ArtNet.Packets;
 using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.IO;
-using Haukcode.ArtNet.Rdm.Packets.Product;
+using Haukcode.Rdm;
+using Haukcode.Rdm.IO;
+using Haukcode.Rdm.Packets.Product;
 
 
 namespace Haukcode.ArtNet.Samples;

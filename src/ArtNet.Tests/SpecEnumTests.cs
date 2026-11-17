@@ -1,10 +1,10 @@
 using Haukcode.ArtNet.Packets;
-using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.IO;
-using Haukcode.ArtNet.Rdm.Packets.DMX;
-using Haukcode.ArtNet.Rdm.Packets.Management;
-using Haukcode.ArtNet.Rdm.Packets.Product;
-using Haukcode.ArtNet.Rdm.Packets.Status;
+using Haukcode.Rdm;
+using Haukcode.Rdm.IO;
+using Haukcode.Rdm.Packets.DMX;
+using Haukcode.Rdm.Packets.Management;
+using Haukcode.Rdm.Packets.Product;
+using Haukcode.Rdm.Packets.Status;
 
 namespace Haukcode.ArtNet.Tests;
 
@@ -48,18 +48,18 @@ public class SpecEnumTests
     [DataRow(typeof(NackReason), nameof(NackReason.UnknownUid), 0x0E)]
     [DataRow(typeof(NackReason), nameof(NackReason.InvalidPort), 0x13)]
     [DataRow(typeof(NackReason), nameof(NackReason.AllCallSetFail), 0x20)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Sensors.SensorDefinition.SensorTypes), "CpuLoad", 0x21)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Sensors.SensorDefinition.SensorTypes), "LogRatioWatts", 0x28)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Sensors.SensorDefinition.SensorUnit), "Decibel", 0x1D)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Sensors.SensorDefinition.SensorUnit), "BytesPerSecond", 0x24)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Sensors.SensorDefinition.SensorTypes), "CpuLoad", 0x21)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Sensors.SensorDefinition.SensorTypes), "LogRatioWatts", 0x28)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Sensors.SensorDefinition.SensorUnit), "Decibel", 0x1D)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Sensors.SensorDefinition.SensorUnit), "BytesPerSecond", 0x24)]
     [DataRow(typeof(RdmParameters), "QueuedMessageSensorSubscribe", 0x0034)]
     [DataRow(typeof(RdmParameters), "NackDescription", 0x0057)]
     [DataRow(typeof(RdmParameters), "EnumLabel", 0x005A)]
     [DataRow(typeof(RdmParameters), "SelfTestEnhanced", 0x1022)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Parameters.ParameterDataTypes), "Enumeration", 0x12)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Parameters.ParameterDataTypes), "Enumeration", 0x12)]
     // E1.37-7
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Net.DiscoveryState.DiscoveryStates), "Incremental", 0x01)]
-    [DataRow(typeof(Haukcode.ArtNet.Rdm.Packets.Net.DiscoveryState.DiscoveryStates), "Full", 0x02)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Net.DiscoveryState.DiscoveryStates), "Incremental", 0x01)]
+    [DataRow(typeof(Haukcode.Rdm.Packets.Net.DiscoveryState.DiscoveryStates), "Full", 0x02)]
     public void EnumValue_MatchesTheSpec(Type enumType, string name, int expected)
     {
         Assert.AreEqual(expected, Convert.ToInt32(Enum.Parse(enumType, name)));

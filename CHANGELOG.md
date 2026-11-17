@@ -2,7 +2,34 @@
 
 The package version is major.minor from version.json plus the CI run number, so
 every push to main publishes a new patch version. Breaking changes bump the
-major version.
+major version. Haukcode.Rdm is versioned with Haukcode.ArtNet, from the same
+version.json.
+
+## 6.0 (unreleased) - breaking
+
+The RDM code moves to a new, transport-independent package, **Haukcode.Rdm**,
+so RDM can run over transports other than Art-Net (a USB DMX interface first).
+Haukcode.ArtNet depends on it and keeps RDM over Art-Net.
+
+- Breaking: the RDM types move from the `Haukcode.ArtNet.Rdm` namespaces to
+  `Haukcode.Rdm` (`Haukcode.Rdm.IO`, `Haukcode.Rdm.Packets.*`), and `UId`,
+  `SubDeviceUId` and `DmxStartCodes` move from `Haukcode.ArtNet` to
+  `Haukcode.Rdm`. Add `using Haukcode.Rdm;` and replace
+  `Haukcode.ArtNet.Rdm.Packets` with `Haukcode.Rdm.Packets`. `ArtNetRdmClient`
+  and `RdmEndPoint` stay in `Haukcode.ArtNet.Rdm`.
+- Haukcode.Rdm has no package dependencies. It adds `RdmController`, which runs
+  GET/SET (typed replies, NACK as `RdmNackException`, ACK_TIMER and
+  ACK_OVERFLOW follow-ups) and discovery over any `IRdmTransport`: send one
+  complete RDM packet, get back Reply, NoReply, Sent, Heard (raw
+  DISC_UNIQUE_BRANCH bytes) or NotSent. Discovery un-mutes every device at the
+  end unless told not to.
+- `RdmPacket.WriteFullPacket`, `ReadFullPacket`, `GetPacketData` and
+  `IsFullPacketValid` handle complete E1.20 packets (start code 0xCC through
+  checksum); `WritePacketData` writes the form ArtRdm carries.
+- `ArtNetRdmClient.RequestAsync` keeps its behavior and now runs on
+  `RdmController` over the new `ArtNetRdmTransport`; `CreateController` and
+  `CreateTransport` give an `RdmController` for one node and Port-Address.
+  The timeout message no longer states the timeout.
 
 ## 5.0 (2026-10-20) - breaking
 

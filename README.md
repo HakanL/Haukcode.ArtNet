@@ -83,13 +83,15 @@ Install via NuGet Package Manager:
 dotnet add package Haukcode.ArtNet
 ```
 
-For RDM support, also install:
+The package includes RDM over Art-Net (`ArtNetRdmClient`) and depends on
+[Haukcode.Rdm](https://www.nuget.org/packages/Haukcode.Rdm), the transport-independent RDM
+library. To use RDM over another transport, such as a USB DMX interface, install only that:
 
 ```bash
-dotnet add package Haukcode.ArtNet.Rdm
+dotnet add package Haukcode.Rdm
 ```
 
-NuGet Package: https://www.nuget.org/packages/Haukcode.ArtNet
+NuGet Packages: https://www.nuget.org/packages/Haukcode.ArtNet, https://www.nuget.org/packages/Haukcode.Rdm
 
 ## Quick Start
 
@@ -204,11 +206,16 @@ await client.QueuePacketForSending(null, triggerPacket);
 
 ### RDM - Remote Device Management
 
+The RDM packets, `UId` and the controller logic are in **Haukcode.Rdm** (namespace
+`Haukcode.Rdm`), which doesn't depend on Art-Net or networking. `ArtNetRdmClient` carries RDM to
+Art-Net nodes in ArtRdm packets.
+
 ```csharp
 using Haukcode.ArtNet;
 using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.Packets.Product;
-using Haukcode.ArtNet.Rdm.Packets.Management;
+using Haukcode.Rdm;
+using Haukcode.Rdm.Packets.Product;
+using Haukcode.Rdm.Packets.Management;
 
 // First, discover RDM devices by sending ArtTodRequest
 // Then send RDM commands to discovered devices
@@ -227,14 +234,47 @@ if (response is DeviceLabel.GetReply label)
 else if (response is RdmNack nack)
     Console.WriteLine($"NACK: {nack.Reason}");
 
+// Or use the generic controller for one Port-Address, with typed results and NACKs as exceptions
+var controller = client.CreateController(node, portAddress);
+var info = await controller.GetAsync<DeviceInfo.GetReply>(new DeviceInfo.Get(), deviceUid);
+
 // Or fire and forget, and parse responses yourself from ArtRdmPacket.RdmData
 await client.SendRdm(new DeviceLabel.Get(), node, portAddress, deviceUid);
 ```
 
-For a controller that drives RDM on a DMX line directly (not through an Art-Net node),
-`RdmDiscovery` runs the DISC_UNIQUE_BRANCH binary search over callbacks you supply for the
-line I/O, and `RdmPacket.WriteResponseMessages` splits a responder's large response into an
-ACK_OVERFLOW sequence.
+#### RDM over other transports (Haukcode.Rdm)
+
+For a controller that drives RDM on a DMX line directly, for example through a USB DMX interface,
+implement `IRdmTransport` and use `RdmController`:
+
+```csharp
+public interface IRdmTransport
+{
+    // packet: a complete E1.20 packet, start code 0xCC through checksum.
+    // discoveryUniqueBranch: true for DISC_UNIQUE_BRANCH, whose answer has no header and may collide.
+    Task<RdmTransportResult> SendAsync(ReadOnlyMemory<byte> packet, bool discoveryUniqueBranch, CancellationToken cancellationToken);
+}
+
+// Outcomes: RdmTransportResult.Reply(replyPacket), .NoReply, .Sent (broadcast),
+//           .Heard(rawBytes) (DISC_UNIQUE_BRANCH), .NotSent(reason)
+
+var controller = new RdmController(new MyUsbTransport(), sourceId: new UId(0x7FF0, 0x00000001));
+
+IReadOnlyList<UId> devices = await controller.DiscoverAsync();   // un-mutes all at the end
+var label = await controller.GetAsync<DeviceLabel.GetReply>(new DeviceLabel.Get(), devices[0]);
+await controller.SetAsync(new DmxStartAddress.Set { DmxAddress = 17 }, devices[0]);
+await controller.SendAsync(new DmxStartAddress.Set { DmxAddress = 1 }, UId.Broadcast);
+```
+
+The controller fills in the source UID, destination and transaction number, checks that each reply
+belongs to its request, throws `RdmNackException` for a NACK (`RequestAsync` returns the `RdmNack`
+instead), `TimeoutException` when nothing answered and `RdmNotSentException` when the transport
+couldn't send, and follows up ACK_TIMER and ACK_OVERFLOW. Timing (how long to wait for a reply) is
+up to the transport. `RdmPacket.WriteFullPacket` / `ReadFullPacket` convert between packets and
+complete E1.20 packets, next to `WritePacketData` / `ReadPacket` for the form Art-Net carries
+(without the start codes). `RdmDiscovery` runs the DISC_UNIQUE_BRANCH binary search over
+callbacks if you want to drive it yourself, and `RdmPacket.WriteResponseMessages` splits a
+responder's large response into an ACK_OVERFLOW sequence.
 
 ## Usage Examples
 
@@ -516,9 +556,11 @@ src/
 │   ├── Packets/         # All ArtNet packet types
 │   ├── IO/              # Binary readers/writers
 │   └── Internal/        # Internal implementation details
-├── Rdm/                 # RDM (Remote Device Management) implementation
+├── Haukcode.Rdm/        # Transport-independent RDM: packets, UId, RdmController, discovery
 │   └── Packets/         # RDM packet types
-├── ArtNet.Tests/        # Unit tests
+├── Rdm/                 # RDM over Art-Net (ArtNetRdmClient, ArtNetRdmTransport)
+├── ArtNet.Tests/        # Art-Net unit tests
+├── Haukcode.Rdm.Tests/  # RDM unit tests
 ├── TimeCodeGenerator/   # ArtTimeCode generator CLI for testing receivers
 └── Package/             # NuGet package configuration
 

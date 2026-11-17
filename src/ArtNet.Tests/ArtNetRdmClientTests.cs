@@ -3,7 +3,8 @@ using System.Net.Sockets;
 
 using Haukcode.ArtNet.Packets;
 using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.Packets.Product;
+using Haukcode.Rdm;
+using Haukcode.Rdm.Packets.Product;
 
 namespace Haukcode.ArtNet.Tests;
 
@@ -35,6 +36,16 @@ public class ArtNetRdmClientTests
         // Port-Address 0x0731 = Net 7, Sub-Net/Universe 0x31
         Assert.AreEqual((byte)0x07, first.Net);
         Assert.AreEqual((byte)0x31, first.Address);
+    }
+
+    [TestMethod]
+    public async Task CreateController_RefusesDiscovery_WhichArtNetDoesNotCarry()
+    {
+        using var client = new ArtNetRdmClient(IPAddress.Loopback, IPAddress.Parse("255.0.0.0"), port: GetFreeUdpPort());
+        var controller = client.CreateController(new IPEndPoint(IPAddress.Loopback, 6454), 0x31);
+
+        await Assert.ThrowsExactlyAsync<RdmNotSentException>(() => controller.MuteAsync(new UId(0x1234, 0x56789ABC)));
+        await Assert.ThrowsExactlyAsync<RdmNotSentException>(() => controller.DiscoverAsync());
     }
 
     private static async Task<ArtRdmPacket> ReceiveArtRdm(UdpClient receiver)

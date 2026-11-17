@@ -4,12 +4,13 @@ using System.Text;
 
 using Haukcode.ArtNet.Packets;
 using Haukcode.ArtNet.Rdm;
-using Haukcode.ArtNet.Rdm.IO;
-using Haukcode.ArtNet.Rdm.Packets.Discovery;
-using Haukcode.ArtNet.Rdm.Packets.DMX;
-using Haukcode.ArtNet.Rdm.Packets.Management;
-using Haukcode.ArtNet.Rdm.Packets.Product;
-using Haukcode.ArtNet.Rdm.Packets.Status;
+using Haukcode.Rdm;
+using Haukcode.Rdm.IO;
+using Haukcode.Rdm.Packets.Discovery;
+using Haukcode.Rdm.Packets.DMX;
+using Haukcode.Rdm.Packets.Management;
+using Haukcode.Rdm.Packets.Product;
+using Haukcode.Rdm.Packets.Status;
 
 namespace Haukcode.ArtNet.Tests;
 
